@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico - FGR 1225 (Ponte Rolante)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    /* Força o container a ocupar quase toda a largura disponível da tela */
+    .container-main {
+        max-width: 98% !important;
+        width: 98% !important;
+        margin: 0 auto;
+    }
+
+    /* Cabeçalho superior: Logo (esquerda), Título (centro - X), Acessibilidade (direita) */
+    .header-top-bar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-top: 10px;
+    }
+
+    /* Título Centralizado exatamente na posição marcada no 'X' */
+    .header-title-group {
+        grid-column: 2;
+        text-align: center;
+    }
+
+    .header-title-group h2 {
+        margin: 0;
+        font-size: 1.8rem;
+    }
+
+    .header-title-group p {
+        margin: 4px 0 0 0;
+        opacity: 0.85;
+    }
+
+    /* Barra de Acessibilidade no canto direito */
+    .accessibility-container {
+        grid-column: 3;
+        justify-self: end;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .accessibility-container button {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        border-radius: 6px;
+        border: 1px solid var(--input-border, #475569);
+        background-color: var(--card-bg, #1e293b);
+        color: var(--text-primary, #ffffff);
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .accessibility-container button:hover {
+        background-color: var(--primary-color, #38bdf8);
+        color: #0f172a;
+    }
+
+    /* Grid de Filtros */
+    .filter-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+        align-items: end;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 15px;
+    }
+
+    table.tabela-historico {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+    }
+
+    table.tabela-historico th, 
+    table.tabela-historico td {
+        border: 1px solid var(--input-border, #444);
+        padding: 6px 4px;
+        text-align: center;
+    }
+
+    table.tabela-historico th {
+        background-color: var(--card-bg, #1e293b);
+        color: var(--primary-color, #007bff);
+        font-weight: 700;
+    }
+
+    .status-sim {
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .status-nao {
+        color: #dc3545;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body class="pagina-fundo">
+    <!-- Logo fixo no canto superior esquerdo -->
+    <img src="logo-institucional.png" alt="Logo Rafitec" id="logo-topo" class="logo-superior-esquerdo">
+
+    <main class="container-main">
+
+        <!-- Header em Grid: Título no Centro (X) e Acessibilidade na Direita -->
+        <div class="header-top-bar">
+            <!-- Título centralizado onde estava marcado o X -->
+            <header class="header-title-group">
+                <h2>Checklist FGR 1225</h2>
+                <p>Histórico de Inspeção Ponte Rolante</p>
+            </header>
+
+            <!-- Botões de Acessibilidade no canto direito -->
+            <div class="accessibility-container">
+                <button id="btnFontDecrease" type="button" title="Diminuir fonte">A-</button>
+                <button id="btnFontReset" type="button" title="Fonte normal">A</button>
+                <button id="btnFontIncrease" type="button" title="Aumentar fonte">A+</button>
+            </div>
+        </div>
+
+        <!-- Filtros de Busca -->
+        <section class="card-section">
+            <div class="filter-section">
+                <div class="field-group">
+                    <label for="filtroDataInicio">Data Início:</label>
+                    <input type="date" id="filtroDataInicio">
+                </div>
+
+                <div class="field-group">
+                    <label for="filtroDataFim">Data Fim:</label>
+                    <input type="date" id="filtroDataFim">
+                </div>
+
+                <div class="field-group">
+                    <label for="filtroTurno">Turno:</label>
+                    <select id="filtroTurno">
+                        <option value="">Todos os Turnos</option>
+                        <option value="Turno A">Turno A</option>
+                        <option value="Turno B">Turno B</option>
+                        <option value="Turno C">Turno C</option>
+                        <option value="Turno D">Turno D</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="filtroPonte">Ponte Rolante:</label>
+                    <select id="filtroPonte">
+                        <option value="">Todas as Pontes</option>
+                        <option value="Ponte Rolante nº 1">Ponte Rolante nº 1</option>
+                        <option value="Ponte Rolante nº 2">Ponte Rolante nº 2</option>
+                    </select>
+                </div>
+
+                <!-- Botões do Filtro + Botão Voltar alinhados -->
+                <div class="field-group" style="display: flex; flex-direction: column; gap: 8px;">
+                    <div style="display: flex; gap: 6px; width: 100%;">
+                        <button type="button" id="btnFiltrar1225" class="btn btn-primary" style="min-width: auto; flex: 1; padding: 10px 4px;">Filtrar</button>
+                        <button type="button" id="btnLimparFiltro1225" class="btn btn-secondary" style="min-width: auto; flex: 1; padding: 10px 4px;">Limpar</button>
+                    </div>
+                    <a href="menu.html" class="btn btn-secondary" style="min-width: auto; text-align: center; width: 100%; box-sizing: border-box; padding: 10px 4px;">← Voltar ao Menu</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabela de Resultados -->
+        <section class="card-section">
+            <div class="table-responsive">
+                <table class="tabela-historico" id="tabelaFGR1225">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Turno</th>
+                            <th>Responsável</th>
+                            <th>Ponte</th>
+                            <th class="col-item">1. Cabo e Gancho da talha elétrica (Pontas desfiadas? Trincas? Trava de segurança quebrada ou danificada?)</th>
+                            <th class="col-item">2. Cintas para içar urdumes / bobinas (Cortes ou desgastes excessivos?)</th>
+                            <th class="col-item">3. Fim de curso (Sobe e desce está funcionando?)</th>
+                            <th class="col-item">4. Balancim (Gancho torto / trincas e vigas estão danificadas?)</th>
+                            <th class="col-item">5. Suporte para transporte de peças de tecido (Está torto ou possui trincas?)</th>
+                            <th class="col-item">6. Eslinga de Correntes* (Elo danificado?)</th>
+                            <th class="col-item">7. Eslinga de Correntes* (Gancho OK?)</th>
+                            <th class="col-item">8. Controle remoto (Funcionando normalmente?)</th>
+                            <th class="col-item">9. Luz estroboscópica (Funcionando normalmente?)</th>
+                            <th class="col-item">10. Buzina de advertência (Funcionando normalmente?)</th>
+                            <th class="col-item">11. Corrente direcionadora de BOX (Ganchos, cordas danificadas?)</th>
+                            <th class="col-pbox">P01 Box</th>
+                            <th class="col-pbox">P02 Box</th>
+                            <th class="col-ppux">P-Pux 1</th>
+                            <th class="col-ppux">P-Pux 2</th>
+                            <th class="col-observacao">Observação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpoTabela1225">
+                        <tr>
+                            <td colspan="20" style="text-align: center; padding: 15px;">Carregando dados...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <div id="mensagem" class="mensagem-status"></div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

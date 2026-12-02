@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<title>Checklist FGR 1211</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist FGR 1211 - Inspeção de Teares</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-fundo">
+    <!-- Logo fixo no canto superior esquerdo -->
+    <img src="logo-institucional.png" alt="Logo Rafitec" id="logo-topo" class="logo-superior-esquerdo">
+
+        <!-- Conteúdo principal mantido... -->
+    <div class="container-main">
+
+        <!-- Cabeçalho Principal -->
+        <header class="header-title">
+            <h2>Checklist FGR 1211</h2>
+            <p>Inspeção Técnica de Teares</p>
+        </header>
+
+        <!-- Cabeçalho de Dados Gerais -->
+        <section class="card-section header-fields">
+            <div class="field-group">
+                <label for="data_registro">Data:</label>
+                <input type="date" id="data_registro" name="data_registro">
+            </div>
+
+            <div class="field-group">
+                <label for="tecelao">Tecelão / Operador:</label>
+                <input type="text" id="tecelao" name="tecelao" placeholder="Nome do operador" readonly tabindex="-1">
+            </div>
+
+            <div class="field-group">
+                <label for="turno">Turno:</label>
+                <select id="turno" name="turno">
+                    <option value="">Selecione o turno...</option>
+                    <option value="1">Turno A</option>
+                    <option value="2">Turno B</option>
+                    <option value="3">Turno C</option>
+                    <option value="4">Turno D</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Banner de Progresso do Tear -->
+        <div id="tituloTearAtual" class="tear-banner">
+            Avaliando: TEAR P01 (1 de 15)
+        </div>
+
+        <!-- Formulário do Checklist -->
+        <form id="formChecklist">
+            <fieldset class="checklist-box">
+                <legend>INICIAR E VERIFICAR PELO LADO DO TECIDO</legend>
+
+                <div class="item-linha">
+                    <label for="item_1">1. Inicia-se pela ourela, verificando o passamento dos fios e as pontas inseridas (Lados ESQ/DIR):</label>
+                    <select id="item_1" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label for="item_2">2. Inspecionar todo o corpo do tecido, verificando o passamento, o amassamento dos fios e defeitos:</label>
+                    <select id="item_2" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label for="item_3">3. Inspecionar os cortes por fusão e a qualidade das ourelas cortadas:</label>
+                    <select id="item_3" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label for="item_4">4. Inspecionar se o tamanho da ourela está conforme ficha técnica:</label>
+                    <select id="item_4" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label for="item_5">5. Verificar se o tecido está sendo bobinado corretamente e sem dobras:</label>
+                    <select id="item_5" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label for="item_6">6. Verificar a existência de falta de pontas no tecido:</label>
+                    <select id="item_6" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label for="item_7">7. Verificar trama e passamentos de urdume:</label>
+                    <select id="item_7" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label for="item_8">8. Verificar a existência de fio duplo no sentido do urdume na peça (caroço):</label>
+                    <select id="item_8" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label for="item_9">9. Verificar funcionamento do TWM:</label>
+                    <select id="item_9" required>
+                        <option value="">Selecione...</option>
+                        <option value="C">Conforme (C)</option>
+                        <option value="NC">Não Conforme (NC)</option>
+                        <option value="NA">Não Aplicável (N/A)</option>
+                        <option value="P">Parado (P)</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <div class="card-section obs-group">
+                <label for="observacao">Observações (opcional):</label>
+                <textarea id="observacao" name="observacao" rows="3" placeholder="Digite aqui alguma observação sobre o tear atual..."></textarea>
+            </div>
+
+            <!-- Navegação e Ações -->
+            <div class="button-navigation">
+                <button type="button" id="btnVoltarMenuChecklist" class="btn btn-secondary">
+                    ⬅ Menu (ESC)
+                </button>
+                <button type="button" id="btnAnterior" class="btn btn-secondary" style="display: none;">← Tear Anterior</button>
+                <button type="button" id="btnProximo" class="btn btn-primary">Próximo Tear (P02) →</button>
+                <button type="submit" id="btnSalvarChecklist" class="btn btn-success" style="display: none;">✓ Concluir e Salvar Checklist</button>
+            </div>
+
+            <div id="mensagem" class="mensagem-status"></div>
+        </form>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

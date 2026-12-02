@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Checklists - FGR1211</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pagina-fundo">
+    <!-- Logo fixo no canto superior esquerdo -->
+    <img src="logo-institucional.png" alt="Logo Rafitec" id="logo-topo" class="logo-superior-esquerdo">
+    <div class="container-main" style="max-width: 1200px; width: 100%;">
+
+        <!-- Cabeçalho Principal -->
+        <header class="header-title">
+            <h2>Checklist FGR 1211</h2>
+            <p>Histórico de Inspeção Teares Picanol</p>
+        </header>
+        
+        <!-- Barra de Ações Superiores -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="menu.html" class="btn btn-secondary" style="flex: none; width: auto;">← Menu Principal</a>
+                <a href="selecionar-linha.html" class="btn btn-success" style="flex: none; width: auto;">+ Novo Checklist</a>
+            </div>
+            
+            <!-- Botões de Acessibilidade e Sair agrupados na direita -->
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div class="accessibility-bar" style="margin-bottom: 0;">
+                    <div style="display: flex; gap: 0.25rem;">
+                        <button id="btnFontDecrease" type="button" title="Diminuir fonte">A-</button>
+                        <button id="btnFontReset" type="button" title="Fonte normal">A</button>
+                        <button id="btnFontIncrease" type="button" title="Aumentar fonte">A+</button>
+                    </div>
+                </div>
+
+                <!-- Botão Sair Estilizado -->
+                <button id="btnSairHistorico" type="button" class="btn btn-danger">
+                    🚪 Sair
+                </button>
+            </div>
+        </div>
+
+        <!-- Legenda dos Status -->
+        <div class="card-section" style="padding: 12px 20px; margin-bottom: 15px;">
+            <strong style="color: var(--text-secondary); font-size: 0.9rem; margin-right: 10px; display: inline-block; margin-bottom: 5px;">Legenda:</strong>
+            <div style="display: inline-flex; gap: 15px; flex-wrap: wrap; align-items: center; font-size: 0.875rem;">
+                <span><strong style="color: #22c55e;">(C)</strong> Conforme</span>
+                <span><strong style="color: #ef4444;">(NC)</strong> Não Conforme</span>
+                <span><strong style="color: #eab308;">(N/A)</strong> Não Aplicável</span>
+                <span><strong style="color: #0284c7;">(P)</strong> Parado</span>
+            </div>
+        </div>
+
+        <!-- Filtro por Data, Turno e Linha -->
+        <div class="card-section" style="display: flex; gap: 15px; align-items: flex-end; flex-wrap: wrap;">
+            <div class="field-group">
+                <label for="filtroDataInicio">Data Início:</label>
+                <input type="date" id="filtroDataInicio">
+            </div>
+            <div class="field-group">
+                <label for="filtroDataFim">Data Fim:</label>
+                <input type="date" id="filtroDataFim">
+            </div>
+            <div class="field-group">
+                <label for="filtroTurno">Turno:</label>
+                <select id="filtroTurno">
+                    <option value="">Todos os Turnos</option>
+                    <option value="Turno A">Turno A</option>
+                    <option value="Turno B">Turno B</option>
+                    <option value="Turno C">Turno C</option>
+                    <option value="Turno D">Turno D</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="filtroLinha">Linha:</label>
+                <select id="filtroLinha">
+                    <option value="">Todas as Linhas</option>
+                    <option value="Linha 1">Linha 1</option>
+                    <option value="Linha 2">Linha 2</option>
+                    <option value="Linha 3">Linha 3</option>
+                    <option value="Linha 4">Linha 4</option>
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="filtroTear">Tear:</label>
+                <select id="filtroTear">
+                    <option value="">Todos os Teares</option>
+                    <option value="P01">P01</option>
+                    <option value="P02">P02</option>
+                    <option value="P03">P03</option>
+                    <option value="P04">P04</option>
+                    <option value="P05">P05</option>
+                    <option value="P06">P06</option>
+                    <option value="P07">P07</option>
+                    <option value="P08">P08</option>
+                    <option value="P09">P09</option>
+                    <option value="P10">P10</option>
+                    <option value="P11">P11</option>
+                    <option value="P12">P12</option>
+                    <option value="P13">P13</option>
+                    <option value="P14">P14</option>
+                    <option value="P15">P15</option>
+                </select>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button id="btnFiltrar" type="button" class="btn btn-primary" style="padding: 10px 16px;">Filtrar</button>
+                <button id="btnLimparFiltro" type="button" class="btn btn-secondary" style="padding: 10px 16px;">Limpar</button>
+            </div>
+        </div>
+
+        <!-- Tabela -->
+        <div class="card-section" style="overflow-x: auto; padding: 0;">
+            <table style="width: 100%; border-collapse: collapse;" id="tabelaChecklists">
+                <thead>
+                    <tr style="background-color: var(--primary-color); color: var(--btn-text-color); text-align: left;">
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">Data</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">Turno</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">Linha</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">Tecelão</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">Tear</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 1 ). Inicia-se pela ourela, verificando o passamento dos fios e as pontas inseridas (Lados ESQ/DIR)</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 2 ). Inspecionar todo o corpo do tecido, verificando o passamento, o amassamento dos fios e defeitos</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 3 ). Inspecionar os cortes por fusão e a qualidade das ourelas cortadas</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 4 ). Inspecionar se o tamanho da ourela está conforme ficha técnica</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 5 ). Verificar se o tecido está sendo bobinado corretamente e sem dobras</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 6 ). Verificar a existência de falta de pontas no tecido</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 7 ). Verificar trama e passamentos de urdume</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 8 ). Verificar a existência de fio duplo no sentido do urdume na peça (caroço)</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">( Item 9 ). Verificar funcionamento do TWM</th>
+                        <th style="padding: 12px; border: 1px solid var(--card-border);">Observação</th>
+                    </tr>
+                </thead>
+                <tbody id="corpoTabela">
+                    <!-- Conteúdo dinâmico via JS -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="mensagem" class="mensagem-status"></div>
+    </div>
+    <style>
+    /* Força o container a ocupar quase toda a largura disponível da tela */
+    .container-main {
+        max-width: 98% !important;
+        width: 98% !important;
+        margin: 0 auto;
+    }
+
+    .filter-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+        align-items: end;
+    }
+
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 15px;
+    }
+
+    table.tabela-historico {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+    }
+
+    table.tabela-historico th, 
+    table.tabela-historico td {
+        border: 1px solid var(--input-border, #444);
+        padding: 6px 4px;
+        text-align: center;
+    }
+
+    table.tabela-historico th {
+        background-color: var(--card-bg, #1e293b);
+        color: var(--primary-color, #007bff);
+        font-weight: 700;
+    }
+
+    .status-sim {
+        color: #28a745;
+        font-weight: bold;
+    }
+
+    .status-nao {
+        color: #dc3545;
+        font-weight: bold;
+    }
+</style>
+    <script src="app.js"></script>
+</body>
+</html>

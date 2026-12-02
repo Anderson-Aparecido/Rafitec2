@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Metadados do documento e estilos compartilhados com as demais telas do sistema. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist FGR 1221 - Abastecimento de Fitas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ajustes especificos desta tela: largura, tabelas e organizacao dos abastecedores. */
+        .container-main {
+            max-width: 1440px;
+        }
+
+        .checklist-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .checklist-header .header-title {
+            width: 100%;
+        }
+
+        .abastecedor-container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .abastecedor-section {
+            min-width: 0;
+        }
+
+        .abastecedor-section h3 {
+            margin-bottom: 14px;
+            color: var(--primary-color);
+        }
+
+        .turno-fields {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 150px;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .abastecimento-table {
+            width: 100%;
+            min-width: 590px;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+        }
+
+        .abastecimento-table th,
+        .abastecimento-table td {
+            padding: 7px 6px;
+            border: 1px solid var(--input-border);
+            text-align: center;
+        }
+
+        .abastecimento-table th {
+            background: var(--btn-nav-bg);
+            color: var(--text-primary);
+        }
+
+        .abastecimento-table input,
+        .abastecimento-table select {
+            width: 100%;
+            min-width: 75px;
+            padding: 8px 6px;
+        }
+
+        .row-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .row-actions button {
+            padding: 8px 12px;
+        }
+
+        .print-note {
+            margin-top: 12px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 850px) {
+            /* Em telas menores, exibe P1 e P2 um abaixo do outro. */
+            .abastecedor-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 520px) {
+            /* Empilha os campos de nome e turno em celulares estreitos. */
+            .checklist-header {
+                flex-direction: column;
+            }
+
+            .turno-fields {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            /* Oculta controles de edicao e ajusta o formulario para impressao/PDF. */
+            body {
+                display: block;
+                padding: 0;
+                background: #fff;
+                color: #000;
+            }
+
+            .container-main {
+                max-width: none;
+                width: 100%;
+            }
+
+            #logo-topo,
+            .no-print,
+            .print-note {
+                display: none !important;
+            }
+
+            .abastecedor-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .card-section {
+                padding: 10px;
+                margin-bottom: 10px;
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .abastecimento-table {
+                min-width: 0;
+                font-size: 9px;
+            }
+
+            .abastecimento-table th,
+            .abastecimento-table td {
+                padding: 4px 2px;
+                border-color: #555;
+            }
+
+            input,
+            select {
+                color: #000 !important;
+                background: #fff !important;
+                border: 0 !important;
+                padding: 2px !important;
+                appearance: none;
+            }
+        }
+    </style>
+</head>
+<body class="pagina-fundo">
+    <script>
+        document.body.classList.toggle('dark-theme', localStorage.getItem('user_theme') === 'dark');
+        const tamanhoFonteSalvo = parseInt(localStorage.getItem('user_font_size'), 10) || 16;
+        document.documentElement.style.setProperty('--font-base-size', tamanhoFonteSalvo + 'px');
+    </script>
+    <!-- Identidade visual e conteudo principal do formulario. -->
+    <img src="logo-institucional.png" alt="Logo Rafitec" id="logo-topo" class="logo-superior-esquerdo">
+    <script>
+        if (document.body.classList.contains('dark-theme')) {
+            document.getElementById('logo-topo').src = 'logo-institucional-escuro.png';
+        }
+    </script>
+
+    <main class="container-main">
+        <header class="checklist-header">
+            <div class="header-title">
+                <h2>CONTROLE DE ABASTECIMENTO DE FITAS</h2>
+                <p>Checklist FGR 1221</p>
+            </div>
+        </header>
+
+        <form id="formFGR1221">
+            <!-- Data do abastecimento: fica em branco para ser escolhida pelo usuario. -->
+            <section class="card-section header-fields">
+                <div class="field-group">
+                    <label for="data_abastecimento">Data:</label>
+                    <input type="date" id="data_abastecimento" name="data_abastecimento" required>
+                </div>
+            </section>
+
+            <!-- Um unico quadro; o numero P1/P2 vem da ponte selecionada na tela anterior. -->
+            <div class="abastecedor-container">
+                <section class="card-section abastecedor-section" aria-labelledby="titulo-abastecedor">
+                    <h3 id="titulo-abastecedor">Abastecedor P1</h3>
+                    <div class="turno-fields">
+                        <div class="field-group">
+                            <label for="abastecedor_nome">Nome:</label>
+                            <input type="text" id="abastecedor_nome" name="abastecedor_nome" readonly required>
+                        </div>
+                        <div class="field-group">
+                            <label for="turno_abastecedor">Turno:</label>
+                            <select id="turno_abastecedor" name="turno_abastecedor" required>
+                                <option value="">Selecione</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- As linhas podem ser acrescentadas ou removidas pelo usuario. -->
+                    <div class="table-responsive">
+                        <table class="abastecimento-table">
+                            <thead>
+                                <tr>
+                                    <th>Estilo da trama</th>
+                                    <th>N° Etiqueta da Trama</th>
+                                    <th>Tear</th>
+                                    <th>Nº OP</th>
+                                    <th class="no-print">Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="linhas-abastecedor"></tbody>
+                        </table>
+                    </div>
+                    <div class="row-actions no-print">
+                        <button type="button" class="btn btn-secondary" id="btnAdicionarLinha">Adicionar linha</button>
+                    </div>
+                </section>
+            </div>
+
+            <p class="print-note">Preencha os campos e selecione Salvar para registrar o checklist.</p>
+            <div class="button-navigation no-print">
+                <a href="menu.html" class="btn btn-secondary">Voltar ao menu</a>
+                <button type="button" id="btnSalvar" class="btn btn-primary">Salvar</button>
+            </div>
+            <p id="mensagem" class="mensagem-status" role="status" aria-live="polite"></p>
+        </form>
+    </main>
+
+    <script>
+        (function () {
+            const form = document.getElementById('formFGR1221');
+            const mensagem = document.getElementById('mensagem');
+            const API_URL = 'http://localhost:3000/api';
+            const ponteSelecionada = new URLSearchParams(window.location.search).get('ponte');
+            const abastecedor = ponteSelecionada === '2' ? 'P2' : 'P1';
+
+            // A ponte 1 identifica P1; a ponte 2 identifica P2.
+            document.getElementById('titulo-abastecedor').textContent = 'Abastecedor ' + abastecedor;
+
+            // Le o usuario salvo no login; aceita as duas chaves usadas no sistema.
+            function obterNomeUsuario() {
+                const dadosSalvos = localStorage.getItem('usuario') || localStorage.getItem('usuarioLogado');
+                if (!dadosSalvos) return '';
+
+                try {
+                    const usuario = JSON.parse(dadosSalvos);
+                    return usuario.nome || usuario.login || usuario.matricula || '';
+                } catch (erro) {
+                    return dadosSalvos;
+                }
+            }
+
+            const nomeUsuario = obterNomeUsuario();
+            // O nome do abastecedor e preenchido com o usuario logado e nao pode ser editado.
+            document.getElementById('abastecedor_nome').value = nomeUsuario;
+
+            // Cria uma linha com os quatro dados do abastecimento e opcao para remove-la.
+            function adicionarLinha() {
+                const corpo = document.getElementById('linhas-abastecedor');
+                const linha = document.createElement('tr');
+                const prefixo = abastecedor.toLowerCase();
+                linha.innerHTML = `
+                    <td><input type="text" name="${prefixo}_estilo[]" aria-label="Estilo da trama" inputmode="numeric" maxlength="6" pattern="[0-9]{3}\.[0-9]{2}" placeholder="000.00"></td>
+                    <td><input type="text" name="${prefixo}_placa[]" aria-label="N° Etiqueta da Trama" inputmode="numeric" minlength="8" maxlength="12" pattern="[0-9]{8,12}" placeholder="8 a 12 dígitos"></td>
+                    <td><input type="text" name="${prefixo}_tear[]" aria-label="Tear" inputmode="numeric" maxlength="3" pattern="P(0[1-9]|[1-5][0-9]|60)" placeholder="P01 ao P60"></td>
+                    <td><input type="text" name="${prefixo}_op[]" aria-label="Número da OP" inputmode="numeric" minlength="5" maxlength="11" pattern="[0-9]{5,11}" placeholder="5 a 11 dígitos"></td>
+                    <td class="no-print">
+                        <button type="button" class="btn btn-danger" aria-label="Remover linha">Remover</button>
+                    </td>`;
+
+                linha.querySelector('button').addEventListener('click', function () {
+                    // Impede que o usuario remova a ultima linha disponivel do quadro.
+                    if (corpo.rows.length > 1) {
+                        linha.remove();
+                    } else {
+                        mensagem.textContent = 'Mantenha pelo menos uma linha para ' + abastecedor + '.';
+                    }
+                });
+
+                const campoEstilo = linha.querySelector(`input[name="${prefixo}_estilo[]"]`);
+                campoEstilo.addEventListener('input', function () {
+                    const digitosAntesDoCursor = campoEstilo.value
+                        .slice(0, campoEstilo.selectionStart)
+                        .replace(/\D/g, '')
+                        .length;
+                    const digitos = campoEstilo.value.replace(/\D/g, '').slice(0, 5);
+                    campoEstilo.value = digitos.length > 3
+                        ? digitos.slice(0, 3) + '.' + digitos.slice(3)
+                        : digitos;
+
+                    const posicaoCursor = digitosAntesDoCursor + (digitosAntesDoCursor > 3 ? 1 : 0);
+                    campoEstilo.setSelectionRange(posicaoCursor, posicaoCursor);
+                });
+
+                const campoEtiqueta = linha.querySelector(`input[name="${prefixo}_placa[]"]`);
+                campoEtiqueta.addEventListener('input', function () {
+                    const digitosAntesDoCursor = campoEtiqueta.value
+                        .slice(0, campoEtiqueta.selectionStart)
+                        .replace(/\D/g, '')
+                        .length;
+                    const digitos = campoEtiqueta.value.replace(/\D/g, '').slice(0, 12);
+                    campoEtiqueta.value = digitos;
+                    campoEtiqueta.setSelectionRange(digitosAntesDoCursor, digitosAntesDoCursor);
+                });
+
+                const campoTear = linha.querySelector(`input[name="${prefixo}_tear[]"]`);
+                campoTear.addEventListener('input', function () {
+                    const digitosAntesDoCursor = campoTear.value
+                        .slice(0, campoTear.selectionStart)
+                        .replace(/\D/g, '')
+                        .length;
+                    const digitos = campoTear.value.replace(/\D/g, '').slice(0, 2);
+
+                    if (digitos.length === 2 && (Number(digitos) < 1 || Number(digitos) > 60)) {
+                        campoTear.value = '';
+                        campoTear.setCustomValidity('');
+                        campoTear.setSelectionRange(0, 0);
+                        mensagem.textContent = 'Tear inválido: o valor digitado foi apagado. Digite um número de 01 a 60.';
+                        campoTear.focus();
+                        return;
+                    }
+
+                    campoTear.value = digitos ? 'P' + digitos : '';
+                    campoTear.setCustomValidity('');
+
+                    const posicaoCursor = digitos ? digitosAntesDoCursor + 1 : 0;
+                    campoTear.setSelectionRange(posicaoCursor, posicaoCursor);
+                });
+
+                const campoNumeroOp = linha.querySelector(`input[name="${prefixo}_op[]"]`);
+                campoNumeroOp.addEventListener('input', function () {
+                    const digitosAntesDoCursor = campoNumeroOp.value
+                        .slice(0, campoNumeroOp.selectionStart)
+                        .replace(/\D/g, '')
+                        .length;
+                    const digitos = campoNumeroOp.value.replace(/\D/g, '').slice(0, 11);
+                    campoNumeroOp.value = digitos;
+                    const posicaoCursor = Math.min(digitosAntesDoCursor, digitos.length);
+                    campoNumeroOp.setSelectionRange(posicaoCursor, posicaoCursor);
+                });
+
+                campoNumeroOp.addEventListener('keydown', function (evento) {
+                    if (evento.key !== 'Tab' || evento.shiftKey) return;
+
+                    const linhas = Array.from(corpo.rows);
+                    const indiceAtual = linhas.indexOf(linha);
+                    let proximaLinhaVazia = linhas.slice(indiceAtual + 1).find(function (outraLinha) {
+                        return Array.from(outraLinha.querySelectorAll('input')).every(function (campo) {
+                            return campo.value.trim() === '';
+                        });
+                    });
+
+                    if (!proximaLinhaVazia) {
+                        proximaLinhaVazia = adicionarLinha();
+                    }
+
+                    evento.preventDefault();
+                    proximaLinhaVazia.querySelector('input').focus();
+                });
+
+                corpo.appendChild(linha);
+                return linha;
+            }
+
+            // Mantem dez linhas iniciais como no formulario impresso de referencia.
+            for (let i = 0; i < 10; i += 1) {
+                adicionarLinha();
+            }
+
+            document.getElementById('btnAdicionarLinha').addEventListener('click', adicionarLinha);
+
+            const btnSalvar = document.getElementById('btnSalvar');
+
+            function liberarNovoSalvamento() {
+                if (btnSalvar.dataset.salvo === 'true') {
+                    btnSalvar.disabled = false;
+                    btnSalvar.textContent = 'Salvar';
+                    btnSalvar.dataset.salvo = 'false';
+                }
+            }
+
+            form.addEventListener('input', liberarNovoSalvamento);
+            form.addEventListener('change', liberarNovoSalvamento);
+
+            btnSalvar.addEventListener('click', async function () {
+                mensagem.textContent = '';
+                // Primeiro valida a data, os turnos e os nomes antes de verificar as linhas.
+                if (!form.reportValidity()) return;
+
+                if (!nomeUsuario) {
+                    mensagem.textContent = 'Não foi possível identificar o usuário logado. Entre novamente no sistema.';
+                    return;
+                }
+
+                // Aceita linhas vazias, mas exige que cada linha iniciada esteja completa.
+                let linhasValidas = true;
+                const linhas = document.querySelectorAll('#linhas-abastecedor tr');
+                let encontrouLinhaPreenchida = false;
+
+                linhas.forEach(function (linha) {
+                    const campos = Array.from(linha.querySelectorAll('input, select'));
+                    campos.forEach(function (campo) {
+                        campo.setCustomValidity('');
+                    });
+
+                    const temDados = campos.some(function (campo) {
+                        return campo.value.trim() !== '';
+                    });
+
+                    if (!temDados) return;
+                    encontrouLinhaPreenchida = true;
+
+                    campos.forEach(function (campo) {
+                        if (!campo.value.trim()) {
+                            campo.setCustomValidity('Preencha todos os campos desta linha ou deixe-a vazia.');
+                            linhasValidas = false;
+                        }
+                    });
+                });
+
+                if (!encontrouLinhaPreenchida) {
+                    linhasValidas = false;
+                    mensagem.textContent = 'Preencha ao menos uma linha para ' + abastecedor + '.';
+                }
+
+                if (!linhasValidas) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const registros = Array.from(linhas).map(function (linha) {
+                    const [estilo, etiqueta, tear, numeroOp] = linha.querySelectorAll('input');
+                    return {
+                        estilo_trama: estilo.value.trim(),
+                        etiqueta_trama: etiqueta.value.trim(),
+                        tear: tear.value.trim(),
+                        numero_op: numeroOp.value.trim()
+                    };
+                }).filter(function (registro) {
+                    return registro.estilo_trama !== '';
+                });
+
+                const dadosChecklist = {
+                    data_abastecimento: document.getElementById('data_abastecimento').value,
+                    abastecedor: abastecedor,
+                    nome: nomeUsuario,
+                    turno: document.getElementById('turno_abastecedor').value,
+                    registros: registros
+                };
+
+                let salvo = false;
+                btnSalvar.disabled = true;
+                btnSalvar.textContent = 'Salvando...';
+
+                try {
+                    const resposta = await fetch(`${API_URL}/fgr1221`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(dadosChecklist)
+                    });
+                    const resultado = await resposta.json();
+
+                    if (!resposta.ok) {
+                        throw new Error(resultado.erro || 'Não foi possível salvar o checklist.');
+                    }
+
+                    salvo = true;
+                    btnSalvar.dataset.salvo = 'true';
+                    btnSalvar.textContent = 'Salvo';
+                    mensagem.textContent = resultado.mensagem || 'Checklist salvo com sucesso!';
+                    window.setTimeout(function () {
+                        window.location.href = 'selecione-ponte.html';
+                    }, 2000);
+                } catch (erro) {
+                    console.error('Erro ao salvar o checklist FGR 1221:', erro);
+                    const detalheErro = erro instanceof TypeError
+                        ? 'Não foi possível conectar ao servidor. Verifique se o backend está em execução em http://localhost:3000.'
+                        : erro.message;
+                    mensagem.textContent = 'Erro ao salvar: ' + detalheErro;
+                } finally {
+                    if (!salvo) {
+                        btnSalvar.disabled = false;
+                        btnSalvar.textContent = 'Salvar';
+                    }
+                }
+            });
+        }());
+    </script>
+</body>
+</html>

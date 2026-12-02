@@ -1,0 +1,588 @@
+:root {
+  --font-base-size: 16px;
+
+  /* MODO CLARO - Cores mais escuras e nítidas */
+  --bg-color: #eef2f6;
+  --card-bg: #ffffff;
+  --card-border: #94a3b8;         /* Borda mais definida */
+  --text-primary: #0f172a;        /* Azul escuro/preto quase puro para leitura nítida */
+  --text-secondary: #334155;      /* Cinza bem escuro para rótulos */
+  --input-bg: #ffffff;
+  --input-border: #64748b;       /* Borda de campos mais visível */
+  --input-text: #020617;         /* Texto digitado em preto puro */
+  --primary-color: #0056b3;
+  --primary-hover: #003d80;
+  --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+  --btn-nav-bg: #e2e8f0;
+  --btn-nav-border: #94a3b8;
+  --btn-nav-hover: #cbd5e1;
+  --banner-bg: #0056b3;
+  --banner-text: #ffffff;
+  --legend-color: #15803d;        /* Verde mais escuro para destaque */
+  --btn-text-color: #ffffff;
+}
+
+body.dark-theme {
+  /* ===================================================
+     MODO ESCURO (Elegante, Carbon Premium)
+  =================================================== */
+  --bg-color: #0f172a;        /* Azul ardósia bem escuro para fundo */
+  --card-bg: #1e293b;        /* Tom de cartão ligeiramente mais claro */
+  --card-border: #334155;    /* Borda sutil de divisão */
+  --text-primary: #f8fafc;    /* Texto principal quase branco, muito legível */
+  --text-secondary: #94a3b8;  /* Texto de apoio em tom cinza suave */
+  --input-bg: #0f172a;       /* Input afundado na cor do fundo principal */
+  --input-border: #334155;   /* Borda fina destacada */
+  --input-text: #f8fafc;
+  --primary-color: #38bdf8;   /* Azul néon suave e elegante para destaques */
+  --primary-hover: #0284c7;  /* Hover responsivo */
+  --card-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --btn-nav-bg: #334155;
+  --btn-nav-border: #475569;
+  --btn-nav-hover: #475569;
+  --banner-bg: #38bdf8;
+  --banner-text: #0f172a;
+  --legend-color: #4ade80;
+  --btn-text-color: #0f172a;
+}
+
+html {
+  font-size: var(--font-base-size);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 10px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Container Principal para Telas de Formulário / Checklists */
+.container-main {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Card Container Menor para Login e Seleção */
+.card-container {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid var(--card-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Cabeçalho de Títulos */
+.header-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header-title h2, h1 {
+  color: var(--text-primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.header-title p, h2 {
+  color: var(--primary-color);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Cards e Seções de Form */
+.card-section, .checklist-box {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--card-shadow);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.header-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.field-group, .form-group, .obs-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-group label, .form-group label, .obs-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+/* Entradas de Texto, Data, Selects e Textarea */
+input[type="date"], input[type="text"], input[type="password"], select, textarea {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--input-text);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+input[readonly] {
+  opacity: 0.7;
+  cursor: not-allowed;
+  background-color: var(--btn-nav-bg);
+}
+
+/* Banner do Tear */
+.tear-banner {
+  background-color: var(--banner-bg);
+  color: var(--banner-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 14px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Linhas dos Itens de Checklist */
+.checklist-box legend {
+  color: var(--legend-color);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0 10px;
+}
+
+.item-linha {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.item-linha:last-child {
+  border-bottom: none;
+}
+
+.item-linha label {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.item-linha select {
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+  width: 100%;
+}
+
+/* Botões */
+.button-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.btn, .btn-primary {
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  flex: 1;
+  min-width: auto;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn:active, .btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--btn-text-color);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--btn-nav-bg);
+  border: 1px solid var(--btn-nav-border);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--btn-nav-hover);
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: #ffffff;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+/* Barra de Acessibilidade */
+.accessibility-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.8rem;
+}
+
+.accessibility-bar button {
+  background-color: var(--btn-nav-bg);
+  border: 1px solid var(--btn-nav-border);
+  color: var(--text-primary);
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.accessibility-bar button:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+}
+
+/* Histórico e Outros Módulos */
+.info-operador {
+  color: var(--text-secondary);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.card-opcao {
+  display: block;
+  background-color: var(--primary-color);
+  color: var(--btn-text-color) !important;
+  text-decoration: none;
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  text-align: left;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: var(--card-shadow);
+}
+
+.card-opcao:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.card-opcao h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.card-opcao p {
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.card-opcao.desabilitado {
+  background-color: var(--btn-nav-bg);
+  border: 1px solid var(--btn-nav-border);
+  color: var(--text-secondary) !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.card-opcao.desabilitado h3, .card-opcao.desabilitado p {
+  color: var(--text-secondary) !important;
+}
+
+.btn-voltar {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.65rem 1.25rem;
+  background-color: var(--btn-nav-bg);
+  border: 1px solid var(--btn-nav-border);
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-voltar:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+}
+
+.mensagem-status, #mensagem {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.btn-danger {
+  background-color: #ef4444;
+  color: #ffffff !important;
+  flex: none; /* Impede que o botão estique na barra flexbox */
+  width: auto;
+  min-width: auto;
+  padding: 12px 20px;
+}
+
+.btn-danger:hover {
+  background-color: #dc2626;
+}
+/* Inverte a cor do ícone do calendário para branco no Modo Escuro */
+body.dark-theme input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) hue-rotate(180deg);
+  cursor: pointer;
+}
+
+
+/* ===================================================
+   ESTILOS PARA TABELAS E HISTÓRICOS
+=================================================== */
+
+/* Colunas dos itens 1 a 11 ultra compactadas para caberem lado a lado */
+.col-item {
+    min-width: 70px;
+    max-width: 95px;
+    white-space: normal !important;
+    word-break: break-word;
+    text-align: center;
+    font-size: 0.78rem;
+}
+
+/* Larguras compactas para as demais colunas */
+.col-pbox,
+.col-ppux {
+    min-width: 75px;
+    text-align: center;
+}
+
+.col-observacao {
+    min-width: 200px !important;
+    max-width: 350px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    text-align: left;
+}
+/* ===================================================
+   BACKGROUND E ALTO CONTRASTE (LOGIN E MENU)
+=================================================== */
+
+/* Papel de Parede de Fundo */
+body.pagina-login {
+  background-image: url('fundo-login.png') !important;
+  background-size: 100% auto !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Card Container de Login com fundo escuro semi-transparente */
+body.pagina-login .card-container {
+  background-color: rgba(15, 23, 42, 0.92) !important; /* Tom escuro para destacar o texto */
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* Força cores claras e legíveis em TODOS os textos do Card (Modo Claro e Escuro) */
+body.pagina-login .card-container h1 {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+body.pagina-login .card-container h2 {
+  color: #38bdf8 !important; /* Azul claro e vibrante */
+  font-weight: 700 !important;
+}
+
+body.pagina-login .form-group label {
+  color: #f8fafc !important; /* Texto "Usuário / Matrícula" e "Senha" em branco */
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+}
+
+/* Campos de entrada com alto contraste */
+body.pagina-login input[type="text"],
+body.pagina-login input[type="password"] {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+  border: 1px solid #475569 !important;
+  font-weight: 600 !important;
+}
+
+body.pagina-login input::placeholder {
+  color: #94a3b8 !important; /* Cor clara para o texto de ajuda (placeholder) */
+}
+
+/* Botão Entrar em destaque */
+body.pagina-login .btn-primary {
+  background-color: #0284c7 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+body.pagina-login .btn-primary:hover {
+  background-color: #0369a1 !important;
+}
+/* Ajuste no body para o conteúdo começar no topo com espaçamento */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Alinha ao topo para não sobrepor */
+  min-height: 100vh;
+  padding: 30px 10px;
+  position: relative; /* Referência para o posicionamento do logo */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===================================================
+   LOGO NO CANTO SUPERIOR ESQUERDO 
+=================================================== */
+
+.logo-superior-esquerdo {
+  position: absolute;
+  top: 25px;
+  left: 30px;
+  width: 140px; /* Largura do logo */
+  height: auto;
+  z-index: 10;
+}
+
+/* Garante adaptação em telas pequenas / telemóveis */
+@media (max-width: 900px) {
+  body {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .logo-superior-esquerdo {
+    position: static;
+    margin-bottom: 20px;
+  }
+}
+
+/* Ajustes globais para manter as telas compactas em tablets e celulares. */
+@media (max-width: 768px) {
+  body {
+    width: 100%;
+    padding: 16px 10px;
+  }
+
+  .container-main,
+  .card-container,
+  form {
+    min-width: 0;
+  }
+
+  .container-main {
+    width: 100%;
+  }
+
+  .header-fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  }
+
+  .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .logo-superior-esquerdo {
+    max-width: calc(100vw - 20px);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px 8px;
+  }
+
+  .container-main,
+  .card-container,
+  form {
+    width: 100%;
+  }
+
+  .card-container {
+    padding: 1rem;
+  }
+
+  .card-section,
+  .checklist-box {
+    padding: 14px;
+  }
+
+  .header-fields,
+  .grid-box-puxadas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .button-navigation {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .button-navigation > * {
+    width: 100%;
+  }
+
+  .field-group,
+  .form-group,
+  .obs-group {
+    min-width: 0;
+  }
+}

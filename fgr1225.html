@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist FGR 1225</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .radio-group-ponte {
+            display: flex;
+            gap: 15px;
+            margin-top: 6px;
+        }
+
+        .radio-option {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .radio-option:hover {
+            border-color: var(--primary-color);
+        }
+
+        .radio-option input[type="radio"] {
+            accent-color: var(--primary-color);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .grid-box-puxadas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body class="pagina-fundo">
+    <!-- Logo fixo no canto superior esquerdo -->
+    <img src="logo-institucional.png" alt="Logo Rafitec" id="logo-topo" class="logo-superior-esquerdo">
+
+    <main class="container-main">
+
+        <!-- Cabeçalho Principal -->
+        <header class="header-title">
+            <h2>Checklist FGR 1225</h2>
+            <p>Inspeção Ponte Rolante</p>
+        </header>
+
+        <form id="formFGR1225">
+            
+            <!-- Campos Iniciais / Dados Gerais -->
+            <section class="card-section header-fields">
+                <div class="field-group">
+                    <label for="data_inspecao">Data:</label>
+                    <input type="date" id="data_inspecao" name="data_inspecao" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="turno">Turno:</label>
+                    <select id="turno" name="turno" required>
+                        <option value="">Selecione o Turno</option>
+                        <option value="Turno A">Turno A</option>
+                        <option value="Turno B">Turno B</option>
+                        <option value="Turno C">Turno C</option>
+                        <option value="Turno D">Turno D</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="responsavel">Responsável pela Inspeção:</label>
+                    <!-- Preenchido automaticamente via JS/Sessão do Usuário Logado -->
+                    <input type="text" id="responsavel" name="responsavel" readonly placeholder="Carregando operador...">
+                </div>
+            </section>
+
+            <!-- Seleção da Ponte Rolante -->
+            <section class="card-section">
+                <div class="field-group">
+                    <label>Selecione a Ponte Rolante:</label>
+                    <div class="radio-group-ponte">
+                        <label class="radio-option">
+                            <input type="radio" name="ponte_rolante" value="Ponte Rolante nº 1" required checked>
+                            Ponte Rolante nº 1
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="ponte_rolante" value="Ponte Rolante nº 2" required>
+                            Ponte Rolante nº 2
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Itens de Verificação -->
+            <section class="checklist-box">
+                <legend>ITENS DE INSPEÇÃO</legend>
+
+                <div class="item-linha">
+                    <label>1. Cabo e Gancho da talha elétrica (Pontas desfiadas? Trincas? Trava de segurança quebrada ou danificada?)</label>
+                    <select name="item_1" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>2. Cintas para içar urdumes / bobinas (Cortes ou desgastes excessivos?)</label>
+                    <select name="item_2" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>3. Fim de curso (Sobe e desce está funcionando?)</label>
+                    <select name="item_3" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>4. Balancim (Gancho torto / trincas e vigas estão danificadas?)</label>
+                    <select name="item_4" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>5. Suporte para transporte de peças de tecido (Está torto ou possui trincas?)</label>
+                    <select name="item_5" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>6. Eslinga de Correntes* (Elo danificado?)</label>
+                    <select name="item_6" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>7. Eslinga de Correntes* (Gancho OK?)</label>
+                    <select name="item_7" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>8. Controle remoto (Funcionando normalmente?)</label>
+                    <select name="item_8" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>9. Luz estroboscópica (Funcionando normalmente?)</label>
+                    <select name="item_9" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>10. Buzina de advertência (Funcionando normalmente?)</label>
+                    <select name="item_10" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+                <div class="item-linha">
+                    <label>11. Corrente direcionadora de BOX (Ganchos, cordas danificadas?)</label>
+                    <select name="item_11" required>
+                        <option value="">Selecione...</option>
+                        <option value="SIM">SIM</option>
+                        <option value="NÃO">NÃO</option>
+                    </select>
+                </div>
+
+            </section>
+
+                    <!-- Registros de Controle Numérico / Box / Puxadas -->
+        <section class="card-section">
+            <label style="font-weight: 700; color: var(--primary-color);">REGISTROS DE BOX E PUXADAS</label>
+    
+            <div class="grid-box-puxadas">
+                <div class="field-group">
+                    <label for="ponte01_box">PONTE 01 BOX:</label>
+                    <input type="text" id="ponte01_box" name="ponte01_box" placeholder="Ex: N/A ou Quantidade" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="ponte02_box">PONTE 02 BOX:</label>
+                    <input type="text" id="ponte02_box" name="ponte02_box" placeholder="Ex: N/A ou Quantidade" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="p_puxadas1">P-PUXADAS 1:</label>
+                    <input type="text" id="p_puxadas1" name="p_puxadas1" placeholder="Ex: N/A ou Quantidade" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="p_puxadas2">P-PUXADAS 2:</label>
+                    <input type="text" id="p_puxadas2" name="p_puxadas2" placeholder="Ex: N/A ou Quantidade" required>
+                </div>
+            </div>
+        </section>
+
+            <!-- Observações -->
+            <section class="card-section">
+                <div class="obs-group">
+                    <label for="observacao">Observações:</label>
+                    <textarea id="observacao" name="observacao" rows="3" placeholder="Digite observações sobre anomalias ou observações gerais..."></textarea>
+                </div>
+            </section>
+
+            <!-- Botões de Ação -->
+            <div class="button-navigation">
+                <a href="menu.html" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Salvar Checklist</button>
+            </div>
+
+            <div id="mensagem" class="mensagem-status"></div>
+
+        </form>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

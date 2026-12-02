@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleção de Linha - FGR 1211</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos complementares para os botões de seleção de linha */
+        .grid-linhas {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .btn-linha-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--primary-color);
+            color: var(--btn-text-color);
+            border: none;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .btn-linha-card:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow);
+        }
+
+        .btn-linha-card:active {
+            transform: translateY(0);
+        }
+
+        .btn-linha-card svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-linha-card:hover svg {
+            transform: translateX(4px);
+        }
+
+        .footer-voltar {
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--card-border);
+            text-align: center;
+        }
+    </style>
+</head>
+<body class="pagina-login">
+
+    <main class="card-container">
+        
+        <!-- Cabeçalho Principal -->
+        <header class="header-title">
+            <h2>Checklist FGR 1211</h2>
+            <p style="margin-top: 6px; font-weight: 500;">Selecione a Linha de Teares que deseja inspecionar:</p>
+        </header>
+
+        <!-- Botões de Seleção -->
+        <div class="grid-linhas">
+            <button type="button" class="btn-linha btn-linha-card" data-linha="Linha 1">
+                <span>Linha 1</span>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn-linha btn-linha-card" data-linha="Linha 2">
+                <span>Linha 2</span>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn-linha btn-linha-card" data-linha="Linha 3">
+                <span>Linha 3</span>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="btn-linha btn-linha-card" data-linha="Linha 4">
+                <span>Linha 4</span>
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+        </div>
+
+        <!-- Rodapé de Navegação -->
+        <footer class="footer-voltar">
+            <a href="menu.html" class="btn-voltar">← Voltar ao Menu Principal</a>
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafitec Histórico de Checklists</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Força a cor do operador a ser branca em qualquer tema */
+        #infoUsuario {
+            color: #ffffff !important;
+        }
+    </style>
+</head>
+<body class="pagina-login">
+
+    <div class="card-container" style="text-align: center;">
+        <!-- Barra de Acessibilidade (Troca de Tema e Fonte) -->
+        <div class="accessibility-bar">
+            <div style="display: flex; gap: 0.25rem;">
+                <button id="btnFontDecrease" type="button" title="Diminuir fonte">A-</button>
+                <button id="btnFontReset" type="button" title="Fonte normal">A</button>
+                <button id="btnFontIncrease" type="button" title="Aumentar fonte">A+</button>
+            </div>
+        </div>
+
+        <h1>Selecione o Histórico</h1>
+        <h2>Checklists Rafitec</h2>
+        <div id="infoUsuario" class="info-operador">Operador: Carregando...</div>
+
+        <!-- Campo de Filtro por Letra e Número -->
+        <div class="form-group" style="margin-top: 1rem; margin-bottom: 1rem;">
+            <input 
+                type="text" 
+                id="inputFiltroHistorico" 
+                placeholder="🔍 Filtrar por código ou nome (ex: 1211, Tear)..." 
+                autocomplete="off"
+            >
+        </div>
+
+        <!-- Opções de Histórico -->
+        <div id="containerFgrs" class="container-fgrs">
+            <!-- Opção Ativa (FGR 1211) -->
+            <a href="historico.html" class="card-opcao">
+                <h3>FGR 1211</h3>
+                <p>Histórico de Inspeção do Tear</p>
+            </a>
+            <a href="historico-fgr1225.html" class="card-opcao">
+                <h3>FGR 1225</h3>
+                <p>Histórico de Inspeção Ponte Rolante</p>
+            </a>
+            <a href="historico-fgr1221.html" class="card-opcao">
+                <h3>FGR 1221</h3>
+                <p>Histórico Abastecimento de Fitas</p>
+            </a>
+
+            <!-- Opção Desabilitada (FGR 1230) -->
+            <div class="card-opcao desabilitado">
+                <h3>FGR 1230 (Em Breve)</h3>
+                <p>Histórico Checklist Manutenção</p>
+            </div>
+        </div>
+
+        <!-- Mensagem exibida caso nenhum resultado seja encontrado -->
+        <div id="mensagemSemResultado" class="info-operador" style="display: none; margin-top: 1rem;">
+            Nenhum histórico encontrado para a pesquisa.
+        </div>
+
+        <!-- Botão Voltar -->
+        <a href="menu.html" class="btn-voltar">← Voltar ao Menu Principal</a>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Lógica corrigida para carregar o NOME do Operador
+            const infoUsuario = document.getElementById('infoUsuario');
+            const dadosUsuarioSalvo = localStorage.getItem('usuario') || localStorage.getItem('usuarioLogado');
+
+            if (infoUsuario) {
+                if (dadosUsuarioSalvo) {
+                    try {
+                        // Faz o parse do objeto JSON armazenado no localStorage
+                        const usuarioObj = JSON.parse(dadosUsuarioSalvo);
+                        
+                        // Extrai o nome, login ou matrícula do objeto
+                        const nomeExibicao = usuarioObj.nome || usuarioObj.login || usuarioObj.matricula || 'Usuário';
+                        infoUsuario.textContent = `Operador: ${nomeExibicao}`;
+                    } catch (e) {
+                        // Caso a chave guardada seja uma string simples e não um JSON
+                        infoUsuario.textContent = `Operador: ${dadosUsuarioSalvo}`;
+                    }
+                } else {
+                    infoUsuario.textContent = 'Operador: Não identificado';
+                }
+            }
+
+            // 2. Lógica para filtragem em tempo real
+            const inputFiltro = document.getElementById('inputFiltroHistorico');
+            const containerFgrs = document.getElementById('containerFgrs');
+            const cartoes = containerFgrs ? containerFgrs.querySelectorAll('.card-opcao') : [];
+            const mensagemSemResultado = document.getElementById('mensagemSemResultado');
+
+            if (inputFiltro) {
+                inputFiltro.addEventListener('input', (e) => {
+                    const termoBusca = e.target.value.toLowerCase().trim();
+                    let encontrou = false;
+
+                    cartoes.forEach(cartao => {
+                        const textoCartao = cartao.textContent.toLowerCase();
+
+                        if (textoCartao.includes(termoBusca)) {
+                            cartao.style.display = 'block';
+                            encontrou = true;
+                        } else {
+                            cartao.style.display = 'none';
+                        }
+                    });
+
+                    if (mensagemSemResultado) {
+                        mensagemSemResultado.style.display = encontrou ? 'none' : 'block';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

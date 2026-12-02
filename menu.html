@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Rafitec Checklists</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Força a cor do operador a ser branca em qualquer tema */
+        .info-operador {
+            color: #ffffff !important;
+        }
+
+        /* Estilização responsiva aos temas usando as variáveis do style.css */
+        .filtro-container {
+            margin-bottom: 20px;
+        }
+
+        .input-filtro {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            border: 1px solid var(--input-border);
+            background-color: var(--input-bg);
+            color: var(--input-text);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .input-filtro::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.7;
+        }
+
+        .input-filtro:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Estilização dos Cards FGR */
+        .card-fgr-ativo {
+            display: block;
+            background-color: var(--primary-color);
+            color: var(--btn-text-color) !important;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            text-align: left;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .card-fgr-ativo:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .card-fgr-inativo {
+            background-color: var(--btn-nav-bg);
+            border: 1px solid var(--btn-nav-border);
+            color: var(--text-secondary);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            text-align: left;
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+
+        .card-fgr-ativo h3, .card-fgr-inativo h3 {
+            margin: 0 0 4px 0;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .card-fgr-ativo p, .card-fgr-inativo p {
+            margin: 0;
+            font-size: 0.875rem;
+        }
+
+        .btn-full {
+            width: 100%;
+            display: block;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body class="pagina-login">
+
+    <main class="card-container">
+        <!-- Barra de Acessibilidade -->
+        <div class="accessibility-bar">
+            <div style="display: flex; gap: 0.25rem;">
+                <button id="btnFontDecrease" type="button" title="Diminuir fonte">A-</button>
+                <button id="btnFontReset" type="button" title="Fonte normal">A</button>
+                <button id="btnFontIncrease" type="button" title="Aumentar fonte">A+</button>
+            </div>
+        </div>    
+        
+        <!-- Cabeçalho -->
+        <div>
+            <h2>Selecione o Checklist</h2>
+            <div id="infoUsuario" class="info-operador" style="margin-top: 6px;">Operador: Carregando...</div>
+        </div>
+
+        <!-- Campo de Busca/Filtro dos FGRs -->
+        <div class="filtro-container">
+            <input 
+                type="text" 
+                id="filtroMenuFGR" 
+                class="input-filtro"
+                placeholder="🔍 Buscar por código ou nome (ex: 1211, Tear)..." 
+            >
+        </div>
+
+        <!-- Lista de Checklists -->
+        <div id="containerFGRs">
+            <!-- Botão Ativo FGR 1211 -->
+            <a href="selecionar-linha.html" class="card-fgr card-fgr-ativo" data-busca="fgr 1211 checklist de inspeção do tear">
+                <h3>FGR 1211</h3>
+                <p>Checklist de Inspeção do Tear</p>
+            </a>
+            <!-- Botão Ativo FGR 1225 -->
+            <a href="fgr1225.html" class="card-fgr card-fgr-ativo" data-busca="fgr 1225 checklist Ponte Rolante">
+                <h3>FGR 1225</h3>
+                <p>Checklist Ponte Rolante</p>
+            </a>
+            <!-- Botão Ativo FGR 1221 -->
+            <a href="selecione-ponte.html" class="card-fgr card-fgr-ativo" data-busca="fgr 1221 Controle de Abastecimento de fitas">
+                <h3>FGR 1221</h3>
+                <p>Checklist Abastecimento de Fitas</p>
+            </a>
+
+
+            <!-- Botão Desabilitado -->
+            <div class="card-fgr card-fgr-inativo" data-busca="fgr 1230 checklist Manutenção">
+                <h3>FGR 1230 (Em Breve)</h3>
+                <p>Checklist Manutenção </p>
+            </div>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div style="margin-top: 20px;">
+            <a href="selecionar-historico.html" class="btn btn-success btn-full">
+                📋 Ver Histórico de Checklists
+            </a>
+
+            <button type="button" id="btnSairMenu" class="btn btn-danger btn-full">
+                Sair
+            </button>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

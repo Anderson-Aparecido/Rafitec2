@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<title>Login Rafitec</title>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acesso ao Sistema</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    /* Estilo do container do campo de senha */
+    .password-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .password-wrapper input {
+        width: 100%;
+        padding-right: 40px !important; /* Espaço para o ícone não sobrepor o texto */
+    }
+
+    /* Botão do olho (exibir/ocultar senha) */
+    .toggle-password-btn {
+        position: absolute;
+        right: 10px;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        color: #ffffff !important; /* Força a cor branca independente do tema */
+        min-width: auto !important;
+        box-shadow: none !important;
+    }
+
+    /* Garante que o ícone (SVG) fique sempre branco */
+    .toggle-password-btn svg {
+        width: 20px;
+        height: 20px;
+        stroke: #ffffff !important;
+        fill: none;
+    }
+
+    .toggle-password-btn:hover {
+        opacity: 0.8;
+    }
+    </style>
+</head>
+<body class="pagina-login">
+
+    <div class="card-container">
+        <!-- Barra de Acessibilidade -->
+        <div class="accessibility-bar">
+            <button id="btnThemeToggle" type="button">🌙 Modo Escuro</button>
+            <div style="display: flex; gap: 0.25rem;">
+                <button id="btnFontDecrease" type="button" title="Diminuir fonte">A-</button>
+                <button id="btnFontReset" type="button" title="Fonte normal">A</button>
+                <button id="btnFontIncrease" type="button" title="Aumentar fonte">A+</button>
+            </div>
+        </div>
+
+        <h1>Acesso ao Sistema</h1>
+        <h2>Checklists Rafitec</h2>
+
+        <form id="formLogin">
+            <div class="form-group">
+                <label for="matricula">Usuário / Matrícula</label>
+                <input type="text" id="matricula" placeholder="Digite seu usuário" required>
+            </div>
+
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <div class="password-wrapper">
+                    <input type="password" id="senha" placeholder="Digite sua senha" required>
+                    <button type="button" id="btnToggleSenha" class="toggle-password-btn" title="Mostrar/Ocultar Senha">
+                        <!-- Ícone do Olho em SVG (cor fixa branca) -->
+                        <svg id="iconeOlho" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Espaçamento adicionado via style -->
+            <button type="submit" class="btn-primary" style="margin-top: 1.25rem;">Entrar</button>
+        </form>
+
+        <div id="mensagem"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
